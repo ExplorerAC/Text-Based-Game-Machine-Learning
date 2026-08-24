@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RL Home World Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Home World <span>RL Dashboard</span></h1>
+            <p>Watch a Deep Q-Network Agent play a text-based adventure</p>
+        </header>
+
+        <main>
+            <section class="game-section">
+                <h2>Interactive Agent Viewer</h2>
+                <div class="glass-panel game-board">
+                    <div class="status-panel">
+                        <div class="info-group">
+                            <span class="label">Current Quest</span>
+                            <span class="value" id="quest-text">Waiting to start...</span>
+                        </div>
+                        <div class="info-group">
+                            <span class="label">Environment</span>
+                            <span class="value" id="room-text">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-log" id="action-log">
+                        <p class="system-msg">Ready to initialize the game.</p>
+                    </div>
+
+                    <div class="controls">
+                        <button id="btn-reset" class="btn primary">Start / Reset Game</button>
+                        <button id="btn-step" class="btn secondary" disabled>Agent Step</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="plots-section">
+                <h2>Algorithm Performance Comparison</h2>
+                <div class="glass-panel plots-grid">
+                    <div class="plot-card">
+                        <h3>Tabular Q-Learning</h3>
+                        <img src="/images/learning_curve.png" alt="Tabular Q-Learning Curve" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'250\'><rect width=\'100%\' height=\'100%\' fill=\'%23333\'/><text x=\'50%\' y=\'50%\' font-family=\'Arial\' font-size=\'14\' fill=\'white\' text-anchor=\'middle\'>Image not found</text></svg>'">
+                    </div>
+                    <div class="plot-card">
+                        <h3>Linear Q-Learning</h3>
+                        <img src="/images/learning_curve_linear.png" alt="Linear Q-Learning Curve" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'250\'><rect width=\'100%\' height=\'100%\' fill=\'%23333\'/><text x=\'50%\' y=\'50%\' font-family=\'Arial\' font-size=\'14\' fill=\'white\' text-anchor=\'middle\'>Image not found</text></svg>'">
+                    </div>
+                    <div class="plot-card">
+                        <h3>Deep Q-Network</h3>
+                        <img src="/images/learning_curve_dqn.png" alt="Deep Q-Network Curve" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'250\'><rect width=\'100%\' height=\'100%\' fill=\'%23333\'/><text x=\'50%\' y=\'50%\' font-family=\'Arial\' font-size=\'14\' fill=\'white\' text-anchor=\'middle\'>Image not found</text></svg>'">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
